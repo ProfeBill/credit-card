@@ -2,6 +2,7 @@ from kivy.app import App
 
 from kivy.uix.label import Label
 from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.gridlayout import GridLayout
 from kivy.uix.textinput import TextInput
 from kivy.uix.button import Button
 from kivy.uix.gridlayout import GridLayout
@@ -14,7 +15,7 @@ from model import cuota
 class CalculadoraCuota( App ):
 
     def build( self ):
-        contenedor = BoxLayout( orientation="vertical" )
+        contenedor = GridLayout( cols=2, padding=20, spacing=30 )
 
         etiqueta_valor = Label(text="Valor Compra", font_size=15)
         contenedor.add_widget( etiqueta_valor )
@@ -79,7 +80,7 @@ class CalculadoraCuota( App ):
         popup.open()
 
 
-
-app = CalculadoraCuota()        
-app.run()
+if __name__ == "__main__":
+    app = CalculadoraCuota()        
+    app.run()
 
